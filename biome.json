@@ -1,0 +1,28 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.4.16/schema.json",
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"recommended": false,
+			"style": {
+				"useBlockStatements": "error",
+				"noEnum": "error",
+				"noNonNullAssertion": "error",
+				"noDefaultExport": "error",
+				"useConsistentTypeDefinitions": { "level": "error", "options": { "style": "type" } },
+				"useFilenamingConvention": { "level": "error", "options": { "filenameCases": ["kebab-case"] } }
+			},
+			"suspicious": { "noExplicitAny": "error" }
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["**/*.tsx", "!**/*.test.tsx"],
+			"linter": { "rules": { "nursery": { "noJsxPropsBind": "error" } } }
+		},
+		{
+			"includes": ["framework/src/**/*.route.ts", "framework/src/root.tsx", "framework/src/routes.ts", "vitest.config.ts", "framework/*.config.ts"],
+			"linter": { "rules": { "style": { "noDefaultExport": "off" } } }
+		}
+	]
+}
